@@ -22,7 +22,7 @@ After this lesson, you'll be able to...
 
 - Draw a `delete` route mapping to a `#destroy()` action
 - Explain the problem with submitting `delete` requests
-- Use `form_tag` to build a delete form for an object
+- Use `form_with` to build a delete form for an object
 - Build a `#destroy()` action that finds the instance, destroys it, and redirects
   to the `index` action
 - Use `link_to` and `button_to :method => :delete` to destroy an object without a form
@@ -32,10 +32,11 @@ After this lesson, you'll be able to...
 Before we dive into the problem with `DELETE` (and `PATCH`) requests, let's
 proceed as if we were none the wiser, setting up our route and form as usual:
 
+delete '/people/:id', to: 'people#destroy', as:'person'
+
 ```ruby
 # config/routes.rb
-
-delete '/people/:id', to: 'people#destroy', as:'person'
+delete '/people/:id', to: 'people#destroy', as: 'person'
 ```
 
 ```erb
@@ -43,7 +44,7 @@ delete '/people/:id', to: 'people#destroy', as:'person'
 
 <h2><%= @person.name %></h2>
 <%= @person.email %>
-<%= form_tag person_path(@person.id), method: "delete" do %>
+<%= form_with url: person_path(@person.id), method: :delete do %>
   <%= submit_tag "Delete #{@person.name}" %>
 <% end %>
 ```
@@ -105,7 +106,7 @@ read more on [this illuminating StackExchange post][stack], but, for the
 purposes of succinct explanation, you can always stick with the tried and true
 "for historical reasons."
 
-What you're seeing in the above `#form_tag()` behavior is a **workaround**
+What you're seeing in the above `form_with` behavior is a **workaround**
 implemented for us by Rails itself. With this in mind, we get the best of both
 worlds:
 
@@ -181,8 +182,8 @@ So while we taught `link_to` first, Rails thinks that `button_to` is a safer too
 
 As you can read in the documentation, or guess thanks to Ruby's simple syntax, the first argument is the button text; the second argument is an expression of a route, and `method` is used to tell the form to send its payload as an HTTP `DELETE` action.
 
-[btdoc]: https://api.rubyonrails.org/v5.1.7/classes/ActionView/Helpers/UrlHelper.html#method-i-button_to
+[btdoc]: https://api.rubyonrails.org/v7.1.0/classes/ActionView/Helpers/UrlHelper.html#method-i-button_to
 [ged]: https://www.khanacademy.org/humanities/renaissance-reformation/northern/hieronymus-bosch/a/bosch-the-garden-of-earthly-delights
 [abillion]: http://venturebeat.com/2015/05/28/google-chrome-now-has-over-1-billion-users/
 [stack]: http://programmers.stackexchange.com/questions/114156/why-are-there-are-no-put-and-delete-methods-on-html-forms
-[link_to]: http://api.rubyonrails.org/classes/ActionView/Helpers/UrlHelper.html#method-i-link_to
+[link_to]: https://api.rubyonrails.org/v7.1.0/classes/ActionView/Helpers/UrlHelper.html#method-i-link_to
